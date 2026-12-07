@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayFlix Gaming</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#11101b;
+    color:white;
+}
+
+header{
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 6%;
+    background:#171522;
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid #302443;
+}
+
+.logo{
+    color:white;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#a020ff;
+}
+
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    color:#ddd;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+nav a:hover,
+nav a.active{
+    color:#b33cff;
+}
+
+.search{
+    background:#242132;
+    border:1px solid #59416d;
+    padding:11px 15px;
+    border-radius:7px;
+    color:white;
+    outline:none;
+    width:190px;
+}
+
+.page{
+    display:none;
+    min-height:85vh;
+}
+
+.page.active{
+    display:block;
+}
+
+.hero{
+    margin:30px auto;
+    width:90%;
+    min-height:440px;
+    border-radius:15px;
+    overflow:hidden;
+    background:
+    linear-gradient(90deg,rgba(13,10,25,.95),rgba(13,10,25,.2)),
+    url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600');
+    background-position:center;
+    background-size:cover;
+    display:flex;
+    align-items:center;
+    padding:55px;
+}
+
+.hero-content{
+    max-width:570px;
+}
+
+.hero h1{
+    font-size:58px;
+    line-height:1.12;
+    margin-bottom:22px;
+}
+
+.hero h1 span{
+    color:#b02cff;
+}
+
+.hero p{
+    color:#ccc;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+.btn{
+    background:#9400ff;
+    border:none;
+    color:white;
+    padding:13px 25px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+    text-decoration:none;
+    display:inline-block;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#bd5aff;
+    transform:translateY(-3px);
+}
+
+.btn2{
+    background:transparent;
+    border:1px solid white;
+    margin-left:10px;
+}
+
+.container{
+    width:90%;
+    margin:50px auto;
+}
+
+.section-title{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:30px;
+}
+
+.section-title span{
+    color:#b02cff;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.feature{
+    padding:30px 18px;
+    background:#1b1928;
+    border:1px solid #443057;
+    border-radius:10px;
+    text-align:center;
+    transition:.3s;
+}
+
+.feature:hover{
+    transform:translateY(-7px);
+    border-color:#a020ff;
+}
+
+.feature .icon{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.feature h3{
+    font-size:17px;
+    margin-bottom:12px;
+}
+
+.feature p{
+    color:#aaa;
+    font-size:13px;
+    line-height:1.7;
+}
+
+.games{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:23px;
+}
+
+.game-card{
+    background:#1b1928;
+    border:1px solid #443057;
+    border-radius:10px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.game-card:hover{
+    transform:translateY(-6px);
+    border-color:#a020ff;
+}
+
+.game-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    display:block;
+}
+
+.game-info{
+    padding:17px;
+}
+
+.game-info h3{
+    margin-bottom:8px;
+}
+
+.game-info p{
+    color:#aaa;
+    font-size:12px;
+    margin-bottom:15px;
+}
+
+.rating{
+    background:#321c50;
+    padding:12px;
+    display:flex;
+    justify-content:space-between;
+    color:#ffd32a;
+    font-size:13px;
+}
+
+.rating span:last-child{
+    color:white;
+}
+
+.featured{
+    display:flex;
+    align-items:center;
+    background:#1b1928;
+    border:1px solid #443057;
+    border-radius:12px;
+    overflow:hidden;
+    margin:50px 0;
+}
+
+.featured-content{
+    padding:35px;
+    flex:1;
+}
+
+.featured img{
+    width:50%;
+    height:320px;
+    object-fit:cover;
+}
+
+.featured h2{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.featured p{
+    color:#aaa;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+footer{
+    background:#090811;
+    padding:35px;
+    text-align:center;
+    color:#aaa;
+    margin-top:50px;
+}
+
+footer span{
+    color:#a020ff;
+}
+
+.page-heading{
+    text-align:center;
+    padding:65px 15px 25px;
+}
+
+.page-heading h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.page-heading p{
+    color:#aaa;
+}
+
+.search-results{
+    color:#aaa;
+    margin-bottom:20px;
+}
+
+@media(max-width:900px){
+    .features{grid-template-columns:repeat(2,1fr)}
+    .games{grid-template-columns:repeat(2,1fr)}
+    nav{gap:13px}
+    .search{width:130px}
+}
+
+@media(max-width:600px){
+    header{
+        height:auto;
+        padding:18px;
+        flex-wrap:wrap;
+        gap:18px;
+    }
+    nav{
+        width:100%;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+    .search{width:100%}
+    .hero{
+        padding:30px 22px;
+        min-height:400px;
+    }
+    .hero h1{font-size:38px}
+    .features,.games{grid-template-columns:1fr}
+    .featured{flex-direction:column}
+    .featured img{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">✦ Play<span>Flix</span></div>
+
+    <nav>
+        <a href="#home" onclick="showPage('home')" class="active">Home</a>
+        <a href="#about" onclick="showPage('about')">About</a>
+        <a href="#features" onclick="showPage('features')">Features</a>
+        <a href="#shop" onclick="showPage('shop')">Shop</a>
+        <a href="#esport" onclick="showPage('esport')">E-Sport</a>
+    </nav>
+
+    <input class="search" id="search" placeholder="⌕ Search games..." oninput="searchGames()">
+
+</header>
+
+
+<!-- HOME -->
+
+<div class="page active" id="home">
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Get Ready to <span>Play, Explore, Conquer</span></h1>
+
+            <p>
+                Embark on your gaming journey of discovery and excitement.
+                Explore amazing games and enjoy unforgettable adventures.
+            </p>
+
+            <button class="btn" onclick="showPage('shop')">Play Now</button>
+            <button class="btn btn2" onclick="showPage('about')">Learn More</button>
+        </div>
+    </section>
+
+    <section class="container">
+
+        <h2 class="section-title">Explore <span>PlayFlix</span></h2>
+
+        <div class="features">
+
+            <div class="feature">
+                <div class="icon">🎮</div>
+                <h3>Extensive Game Library</h3>
+                <p>Discover hundreds of exciting games across different genres.</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🧩</div>
+                <h3>Cross-Platform Play</h3>
+                <p>Enjoy gaming across different platforms and devices.</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🏆</div>
+                <h3>Exclusive Content</h3>
+                <p>Discover exclusive games and special gaming content.</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🖥️</div>
+                <h3>Ultra-HD Graphics</h3>
+                <p>Experience beautiful graphics and amazing environments.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Popular <span>Games</span></h2>
+        <div class="games">
+
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700">
+                <div class="game-info">
+                    <h3>Realm of Legends</h3>
+                    <p>RPG | PC | Mobile</p>
+                    <div class="rating">⭐ 4.9/5 <span>1.1M Reviews</span></div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=700">
+                <div class="game-info">
+                    <h3>Space Infiltrators</h3>
+                    <p>Sci-Fi Action | PC | Mobile</p>
+                    <div class="rating">⭐ 4.7/5 <span>920K Reviews</span></div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700">
+                <div class="game-info">
+                    <h3>Virtual Builder</h3>
+                    <p>Simulation | PC | Mobile</p>
+                    <div class="rating">⭐ 4.9/5 <span>2.3M Reviews</span></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<div class="page" id="about">
+
+    <div class="page-heading">
+        <h1>About <span>PlayFlix</span></h1>
+        <p>Discover a new world of gaming.</p>
+    </div>
+
+    <section class="container about-box">
+        <div class="featured">
+            <div class="featured-content">
+                <h2>Welcome to PlayFlix</h2>
+                <p>
+                    PlayFlix is a gaming platform designed for players
+                    who love adventure, competition and creativity.
+                    Discover new games, explore different worlds
+                    and enjoy your gaming experience.
+                </p>
+                <button class="btn" onclick="showPage('shop')">Explore Games</button>
+            </div>
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=800">
+        </div>
+    </section>
+
+</div>
+
+
+<!-- FEATURES -->
+
+<div class="page" id="features">
+
+    <div class="page-heading">
+        <h1>Our <span>Features</span></h1>
+        <p>Everything a gamer needs.</p>
+    </div>
+
+    <section class="container">
+        <div class="features">
+
+            <div class="feature">
+                <div class="icon">🎮</div>
+                <h3>Game Library</h3>
+                <p>Explore different gaming genres.</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🌍</div>
+                <h3>Multiplayer</h3>
+                <p>Enjoy games with your friends.</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🏆</div>
+                <h3>Achievements</h3>
+                <p>Unlock achievements and trophies.</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">⚡</div>
+                <h3>Fast Experience</h3>
+                <p>Enjoy a smooth gaming interface.</p>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+
+<!-- SHOP / GAMES -->
+
+<div class="page" id="shop">
+
+    <div class="page-heading">
+        <h1>Game <span>Shop</span></h1>
+        <p>Choose your next adventure!</p>
+    </div>
+
+    <section class="container">
+
+        <p class="search-results" id="resultText">All available games</p>
+
+        <div class="games" id="shopGames">
+
+            <div class="game-card" data-name="Realm of Legends">
+                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700">
+                <div class="game-info">
+                    <h3>Realm of Legends</h3>
+                    <p>RPG | PC | Mobile</p>
+                    <div class="rating">⭐ 4.9/5 <span>1.1M Downloads</span></div>
+                </div>
+            </div>
+
+            <div class="game-card" data-name="Space Infiltrators">
+                <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=700">
+                <div class="game-info">
+                    <h3>Space Infiltrators</h3>
+                    <p>Sci-Fi Action | PC | Mobile</p>
+                    <div class="rating">⭐ 4.7/5 <span>2M Downloads</span></div>
+                </div>
+            </div>
+
+            <div class="game-card" data-name="Virtual Builder">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700">
+                <div class="game-info">
+                    <h3>Virtual Builder</h3>
+                    <p>Simulation | PC | Mobile</p>
+                    <div class="rating">⭐ 4.9/5 <span>5.1M Downloads</span></div>
+                </div>
+            </div>
+
+            <div class="game-card" data-name="League of Legends">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700">
+                <div class="game-info">
+                    <h3>League of Legends</h3>
+                    <p>Action | PC</p>
+                    <div class="rating">⭐ 4.8/5 <span>1M Downloads</span></div>
+                </div>
+            </div>
+
+            <div class="game-card" data-name="Cyber Rush">
+                <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=700">
+                <div class="game-info">
+                    <h3>Cyber Rush</h3>
+                    <p>Adventure | PC | Mobile</p>
+                    <div class="rating">⭐ 4.8/5 <span>982K Downloads</span></div>
+                </div>
+            </div>
+
+            <div class="game-card" data-name="Battle Arena">
+                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700">
+                <div class="game-info">
+                    <h3>Battle Arena</h3>
+                    <p>Action | PC | Mobile</p>
+                    <div class="rating">⭐ 4.6/5 <span>800K Downloads</span></div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ESPORT -->
+
+<div class="page" id="esport">
+
+    <div class="page-heading">
+        <h1>E-<span>Sport</span></h1>
+        <p>Enter the world of competitive gaming.</p>
+    </div>
+
+    <section class="container">
+
+        <div class="featured">
+            <div class="featured-content">
+                <h2>Become a Champion!</h2>
+                <p>
+                    Challenge yourself, compete with other players
+                    and discover the exciting world of esports.
+                </p>
+                <button class="btn" onclick="alert('Coming Soon!')">Join Tournament</button>
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800">
+        </div>
+
+    </section>
+
+</div>
+
+
+<footer>
+    <h2>✦ Play<span>Flix</span></h2>
+    <p>Explore. Play. Conquer.</p>
+    <br>
+    <p>© 2026 PlayFlix Gaming Platform</p>
+</footer>
+
+
+<script>
+
+function showPage(page){
+
+    document.querySelectorAll('.page').forEach(p=>{
+        p.classList.remove('active');
+    });
+
+    document.getElementById(page).classList.add('active');
+
+    document.querySelectorAll('nav a').forEach(a=>{
+        a.classList.remove('active');
+
+        if(a.getAttribute('href')==='#'+page){
+            a.classList.add('active');
+        }
+    });
+
+    window.scrollTo(0,0);
+    location.hash=page;
+}
+
+window.addEventListener('load',()=>{
+    let page=location.hash.replace('#','');
+
+    if(document.getElementById(page)){
+        showPage(page);
+    }
+});
+
+function searchGames(){
+
+    let input=document.getElementById('search').value.toLowerCase();
+
+    showPage('shop');
+
+    let cards=document.querySelectorAll('#shopGames .game-card');
+
+    let found=0;
+
+    cards.forEach(card=>{
+
+        let name=card.dataset.name.toLowerCase();
+
+        if(name.includes(input)){
+            card.style.display='block';
+            found++;
+        }else{
+            card.style.display='none';
+        }
+
+    });
+
+    document.getElementById('resultText').innerText=
+        found+' games found';
+
+}
+
+</script>
+
+</body>
+</html>
